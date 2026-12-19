@@ -265,10 +265,14 @@ paths:
       tags: [media]
       summary: List your media items
       description: |
-        Returns one page of your items, newest first: by creation time, then
-        by id. The only filter is `status`; there is no type filter, title
-        search or other sort order. Unknown query parameters are ignored. A
-        page after the last one returns an empty `items` list.
+        Returns one page of your items. By default the list is newest first:
+        by creation time, then by id. With `sort=rating` the list is ordered
+        by rating in the `order` direction; see `sort` and `order` below.
+        Sorting works together with the `status` filter and with pages, and
+        `totalItems` and `totalPages` do not depend on it. The only filter is
+        `status`; there is no type filter or title search. Unknown query
+        parameters are ignored. A page after the last one returns an empty
+        `items` list.
       operationId: listMedia
       security:
         - session: []
@@ -296,6 +300,34 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          required: false
+          description: |
+            Sort field. The only value is `rating`; the value is
+            case-insensitive (`Rating` and `RATING` work too). Without `sort`
+            the list is newest first. Items without a rating rank below rating
+            1 in both directions. Items with the same rating, including the
+            group without a rating, are newest first: by creation time, then by
+            id. If `sort` is sent more than once, only the last value counts.
+            Any other value, including an empty one, returns 400.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: |
+            Sort direction for `sort`: `desc` (default) gives rating 5 down to
+            1, then items without a rating; `asc` gives items without a rating
+            first, then rating 1 up to 5. The value is case-insensitive. If
+            `order` is sent more than once, only the last value counts. Without
+            `sort`, a valid `order` is ignored, but any value other than `asc`
+            or `desc` still returns 400.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
       responses:
         "200":
           description: One page of items.
@@ -343,6 +375,15 @@ paths:
                         - "Too small: expected number to be >=1"
                       perPage:
                         - "Too big: expected number to be <=100"
+                invalidSort:
+                  summary: Invalid sort and order
+                  value:
+                    message: 'sort: Invalid input: expected "rating"'
+                    errors:
+                      sort:
+                        - 'Invalid input: expected "rating"'
+                      order:
+                        - 'Invalid option: expected one of "asc"|"desc"'
                 malformedJson:
                   $ref: "#/components/examples/MalformedJson"
         "401":

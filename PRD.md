@@ -10,7 +10,7 @@ A REST API where each person keeps a private list of books, movies, series and g
 
 - **Accounts:** register, log in, log out, get the current user. Login creates a cookie session.
 - **Media items:** create, read, update and delete your own items. An item has a title, type, status, optional rating and completion date.
-- **List:** paginated list of your items, newest first, optionally filtered by status.
+- **List:** paginated list of your items, newest first or sorted by rating, optionally filtered by status.
 
 ## Business rules
 
@@ -30,7 +30,7 @@ A REST API where each person keeps a private list of books, movies, series and g
 ### List
 
 11. Page size defaults to 20, maximum 100. Page numbers start at 1.
-12. Items are ordered newest first (creation time, then id).
+12. Items are ordered newest first (creation time, then id). With `sort=rating` they are ordered by rating instead: `order=desc` (the default) from 5 down to 1, `order=asc` from 1 up to 5. Items without a rating rank below rating 1 in both directions. Items with the same rating, and items without a rating, stay newest first. `sort` and `order` values are case-insensitive; a repeated parameter uses its last value; a wrong value is rejected; `order` without `sort` is ignored.
 
 ### Accounts and sessions
 
@@ -49,7 +49,7 @@ The owner has not decided these yet. Until they do, keep the current behaviour.
 | Q2  | Are duplicates allowed (same title and type for one user)? Case-sensitive?                                                        | Allowed.                                                   |
 | Q3  | Are all status transitions allowed (e.g. `planned` straight to `completed`, or back)?                                             | Any transition is allowed.                                 |
 | Q4  | Can an item's type change after creation?                                                                                         | Allowed.                                                   |
-| Q5  | Does the list need a type filter, title search, or sort options?                                                                  | Status filter only, newest first.                          |
+| Q5  | Does the list need a type filter or title search?                                                                                 | Status filter only.                                        |
 | Q6  | Who calls the API: only HTTP tools, or a browser frontend on another origin (needs CORS, rate limiting)?                          | No CORS, no rate limiting.                                 |
 | Q7  | Should the password have a maximum length? bcrypt uses only the first 72 bytes.                                                   | No maximum.                                                |
 | Q8  | Should sessions extend on activity, be limited in number, or support "log out everywhere"? Should expired sessions be cleaned up? | Fixed 7 days; expired ones deleted only when used.         |
