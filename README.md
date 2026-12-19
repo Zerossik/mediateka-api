@@ -1,6 +1,6 @@
 # mediateka-api
 
-A REST API to keep a personal list of books, movies, series and games. Each user has their own list. Each item has a title, a type, a status, a rating and a completion date. There is no frontend: use `curl` or any HTTP client.
+A REST API to keep a personal list of books, movies, series and games. Each user has their own list. Each item has a title, a type, a status, a rating and a completion date. There is no frontend: use the [API docs page](#api-docs), `curl` or any HTTP client.
 
 Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
@@ -42,6 +42,18 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 | `demo@example.com` | `password123` |
 
 The demo user has 44 media items.
+
+## API docs
+
+With the server running, open `http://localhost:3000/docs`. The page describes every endpoint and calls it on the same server.
+
+1. Open `POST /auth/login`. The body is already filled in with the demo user.
+2. Press **Execute**. The browser keeps the session cookie.
+3. Call any other endpoint. To end the session, call `POST /auth/logout`.
+
+The raw description is at `/docs/openapi.yaml` (source: `docs/openapi.yaml`). Changes made on the page are real.
+
+The demo login works only on a database with the seed, also with `NODE_ENV=production`. To prepare a new database, set `DATABASE_URL` and run `npx prisma migrate deploy`, then `npx prisma db seed`. With `NODE_ENV=production` the session cookie is `Secure`, so the browser keeps it only on HTTPS or on `localhost`.
 
 ## Try it with curl
 

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>mediateka-api docs</title>
+    <link rel="stylesheet" href="/docs-assets/swagger-ui.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/docs-assets/favicon-32x32.png"
+      sizes="32x32"
+    />
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script src="/docs-assets/swagger-ui-bundle.js"></script>
+    <script>
+      window.ui = SwaggerUIBundle({
+        // Absolute, so that it works from both /docs and /docs/.
+        url: "/docs/openapi.yaml",
+        dom_id: "#swagger-ui",
+        deepLinking: true,
+        // Every operation opens ready to send.
+        tryItOutEnabled: true,
+        // Send the session cookie with every call.
+        withCredentials: true,
+        displayRequestDuration: true,
+        plugins: [
+          // The browser sends the session cookie by itself, so hide the
+          // Authorize buttons and their field for a hand-pasted cookie.
+          () => ({
+            wrapComponents: {
+              authorizeBtn: () => () => null,
+              authorizeOperationBtn: () => () => null,
+            },
+          }),
+        ],
+      });
+    </script>
+  </body>
+</html>
