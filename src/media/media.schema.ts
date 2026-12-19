@@ -28,10 +28,23 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
+// A repeated query parameter arrives as an array: the last value counts.
+// String values are lowercased, so the match is case-insensitive.
+function sortQueryValue(value: unknown): unknown {
+  const last: unknown = Array.isArray(value) ? value.at(-1) : value;
+  return typeof last === "string" ? last.toLowerCase() : last;
+}
+
+export const mediaSortSchema = z.enum(["rating"]);
+export const sortOrderSchema = z.enum(["asc", "desc"]);
+
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
+  sort: z.preprocess(sortQueryValue, mediaSortSchema.optional()),
+  // No default here: `order` without `sort` is validated but ignored.
+  order: z.preprocess(sortQueryValue, sortOrderSchema.optional()),
 });
 
 export const mediaIdParamsSchema = z.object({
@@ -39,6 +52,8 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type MediaSortValue = z.infer<typeof mediaSortSchema>;
+export type SortOrderValue = z.infer<typeof sortOrderSchema>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
 export type ListMediaQuery = z.infer<typeof listMediaQuerySchema>;
