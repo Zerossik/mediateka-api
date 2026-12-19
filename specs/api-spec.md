@@ -12,7 +12,8 @@ Done when:
 
 - `GET /docs` and `GET /docs/` both return the Swagger UI page.
 - `GET /docs/openapi.yaml` returns the raw spec, ready to import into other tools.
-- Both work without a session cookie and for every `NODE_ENV` value, including `production`.
+- The page's own files (Swagger UI scripts, styles, icon) are served from the `swagger-ui-dist` package under `GET /docs-assets/<file>`, outside `/docs`, so that every other path under `/docs/` stays a 404.
+- All of these work without a session cookie and for every `NODE_ENV` value, including `production`.
 
 ### Content of the spec
 
@@ -46,6 +47,7 @@ Done when:
 ## Edge cases
 
 - Any other path under `/docs/`, such as `GET /docs/unknown`, returns 404 `{"message":"Route not found"}`.
+- `GET /docs-assets/` and any file that is not in `swagger-ui-dist`, such as `GET /docs-assets/unknown`, return 404 `{"message":"Route not found"}`.
 - Any method other than `GET` on `/docs`, `/docs/` or `/docs/openapi.yaml`, such as `POST /docs`, returns 404 `{"message":"Route not found"}`.
 - A call from the page to a protected endpoint without a login returns 401 `{"message":"Unauthorized"}`, as from any other client.
 - An expired session behaves on the page as it does anywhere: 401, and the user logs in again.
