@@ -10,7 +10,7 @@ A REST API where each person keeps a private list of books, movies, series and g
 
 - **Accounts:** register, log in, log out, get the current user. Login creates a cookie session.
 - **Media items:** create, read, update and delete your own items. An item has a title, type, status, optional rating and completion date.
-- **List:** paginated list of your items, newest first or sorted by rating, optionally filtered by status.
+- **List:** paginated list of your items, newest first or sorted by rating, optionally filtered by status and type.
 
 ## Business rules
 
@@ -49,7 +49,7 @@ The owner has not decided these yet. Until they do, keep the current behaviour.
 | Q2  | Are duplicates allowed (same title and type for one user)? Case-sensitive?                                                        | Allowed.                                                   |
 | Q3  | Are all status transitions allowed (e.g. `planned` straight to `completed`, or back)?                                             | Any transition is allowed.                                 |
 | Q4  | Can an item's type change after creation?                                                                                         | Allowed.                                                   |
-| Q5  | Does the list need a type filter or title search?                                                                                 | Status filter only.                                        |
+| Q5  | Does the list need title search?                                                                                                  | No title search.                                           |
 | Q6  | Who calls the API: only HTTP tools, or a browser frontend on another origin (needs CORS, rate limiting)?                          | No CORS, no rate limiting.                                 |
 | Q7  | Should the password have a maximum length? bcrypt uses only the first 72 bytes.                                                   | No maximum.                                                |
 | Q8  | Should sessions extend on activity, be limited in number, or support "log out everywhere"? Should expired sessions be cleaned up? | Fixed 7 days; expired ones deleted only when used.         |
